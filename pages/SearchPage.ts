@@ -1,43 +1,21 @@
-import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { SearchLocators } from '../locators/search.locator';
+import { Page, expect } from "@playwright/test";
 
-/**
- * Business operations on the Amazon search results page.
- */
-export class SearchPage extends BasePage {
-  constructor(page: Page) {
-    super(page);
-  }
+export class SearchPage {
+  constructor(private page: Page) {}
 
-  async getResultsCount(): Promise<number> {
-    return this.getCount(SearchLocators.resultsContainer);
-  }
+  async verifySearchResults(product: string) {
+    await expect(this.page).toHaveURL(/s\?.*k=/);
 
-  async hasResults(): Promise<boolean> {
-    return (await this.getResultsCount()) > 0;
-  }
+    await expect(this.page.locator("span.a-color-state")).toContainText(
+      product,
+    );
 
-  async getAllResultTitles(): Promise<string[]> {
-    return this.page.locator(`${SearchLocators.resultsContainer} ${SearchLocators.resultTitle}`).allTextContents();
-  }
+    await expect(
+      this.page
 
-  /** Business-level assertion: at least one result title contains the expected term. */
-  async verifySearchResult(expectedTerm: string): Promise<void> {
-    await this.assertVisible(SearchLocators.resultsContainer);
+        .locator('[data-component-type="s-search-result"]')
 
-    const titles = await this.getAllResultTitles();
-    const matchFound = titles.some((title) => title.toLowerCase().includes(expectedTerm.toLowerCase()));
-
-    if (!matchFound) {
-      throw new Error(
-        `Expected at least one search result to contain "${expectedTerm}", but none did. ` +
-          `Titles found: ${titles.slice(0, 5).join(' | ')}`
-      );
-    }
-  }
-
-  async clickFirstResult(): Promise<void> {
-    await this.page.locator(SearchLocators.resultTitleLink).first().click();
+        .first(),
+    ).toBeVisible();
   }
 }

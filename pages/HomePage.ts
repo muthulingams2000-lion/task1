@@ -1,39 +1,37 @@
-import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { HomeLocators } from '../locators/home.locator';
+import { Page, expect } from "@playwright/test";
 
-/**
- * Business operations available on the Amazon home page.
- * No locator strings appear here — everything comes from HomeLocators.
- */
-export class HomePage extends BasePage {
-  constructor(page: Page) {
-    super(page);
+export class HomePage {
+  constructor(private page: Page) {}
+
+  private logo = "#nav-logo";
+  private searchBox = "#twotabsearchtextbox";
+  private searchButton = "#nav-search-submit-button";
+  private cart = "#nav-cart";
+
+  async navigate(url: string) {
+    await this.page.goto(url);
   }
 
-  async searchProduct(productName: string): Promise<void> {
-    await this.fill(HomeLocators.searchBox, productName);
-    await this.click(HomeLocators.searchButton);
+  async verifyHomePage() {
+    await expect(this.page).toHaveURL(/amazon\.in/);
+    await expect(this.page.locator(this.logo)).toBeVisible();
+    await expect(this.page.locator(this.searchBox)).toBeVisible();
+    await expect(this.page.locator(this.searchButton)).toBeVisible();
+    await expect(this.page.locator(this.cart)).toBeVisible();
   }
 
-  async openHamburgerMenu(): Promise<void> {
-    await this.click(HomeLocators.navHamburgerMenu);
+  async search(product: string) {
+    await this.page
+      .locator(this.searchBox)
+      .fill(product);
+    await this.page
+      .locator(this.searchButton)
+      .click();
   }
 
-  async isLogoVisible(): Promise<boolean> {
-    return this.isVisible(HomeLocators.amazonLogo);
-  }
-
-  async isSearchBoxVisible(): Promise<boolean> {
-    return this.isVisible(HomeLocators.searchBox);
-  }
-
-  async isCartIconVisible(): Promise<boolean> {
-    return this.isVisible(HomeLocators.cartIcon);
-  }
-
-  async verifyHomePageLoaded(): Promise<void> {
-    await this.assertVisible(HomeLocators.amazonLogo);
-    await this.assertVisible(HomeLocators.searchBox);
+  async clickCategory(category: string) {
+    await this.page
+      .getByRole("link", { name: category })
+      .click();
   }
 }

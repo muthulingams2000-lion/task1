@@ -1,6 +1,0 @@
-{
-  "product": "Laptop",
-  "expectedTitle": "Laptop",
-  "secondaryProduct": "Wireless Mouse",
-  "invalidProduct": "zzzznonexistentproductxyz123"
-}
