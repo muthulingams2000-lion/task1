@@ -15,7 +15,7 @@ test("Verify Category Navigation", async ({ page }) => {
 
   await categoryPage.verifyCategoryPage();
   await page.screenshot({
-      path: `screenshots/mobile-categorypage-${Date.now()}.png`,
+      path: `screenshots/categorypage-${Date.now()}.png`,
       fullPage: true
     });
 });
