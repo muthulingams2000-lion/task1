@@ -33,7 +33,7 @@ type Fixtures = {
 export const test = base.extend<Fixtures>({
   autoNavigate: [
     async ({ page }, use) => {
-      await page.goto(ENV.BASE_URL);
+      await page.goto(ENV.baseUrl);
       await use();
     },
     { auto: true },
