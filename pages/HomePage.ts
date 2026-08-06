@@ -21,17 +21,11 @@ export class HomePage {
   }
 
   async search(product: string) {
-    await this.page
-      .locator(this.searchBox)
-      .fill(product);
-    await this.page
-      .locator(this.searchButton)
-      .click();
+    await this.page.locator(this.searchBox).fill(product);
+    await this.page.locator(this.searchButton).click();
   }
 
   async clickCategory(category: string) {
-    await this.page
-      .getByRole("link", { name: category })
-      .click();
+    await this.page.getByRole("link", { name: category }).click();
   }
 }
